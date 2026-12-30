@@ -1,0 +1,1021 @@
+/* IEEE Conference Deadline Finder */
+
+#ieee-df-bar {
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  margin: 12px 0 14px 0;
+  background: #ffffff;
+  border: 1px solid #d1d9e2;
+  border-top: 3px solid #00629b;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  font-family: "Formata-Light", "Open Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: #1e293b;
+  clear: both;
+  overflow: visible;
+}
+
+#ieee-df-bar *,
+#ieee-df-bar *::before,
+#ieee-df-bar *::after,
+#ieee-df-all-wrap *,
+#ieee-df-all-wrap *::before,
+#ieee-df-all-wrap *::after {
+  box-sizing: border-box;
+}
+
+/* Primary single-line bar */
+.ieee-df-main-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+}
+
+.ieee-df-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.ieee-df-logo svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+/* Instant search box */
+.ieee-df-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 220px;
+  min-width: 175px;
+  max-width: 300px;
+}
+
+.ieee-df-search-icon {
+  position: absolute;
+  left: 9px;
+  width: 14px;
+  height: 14px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+#ieee-df-bar .ieee-df-search-input {
+  width: 100%;
+  height: 31px;
+  padding: 0 28px 0 30px;
+  margin: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1;
+  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+#ieee-df-bar .ieee-df-search-input::placeholder {
+  color: #94a3b8;
+}
+
+#ieee-df-bar .ieee-df-search-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #00629b;
+  box-shadow: 0 0 0 2.5px rgba(0, 98, 155, 0.14);
+}
+
+#ieee-df-bar .ieee-df-search-clear {
+  position: absolute;
+  right: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#ieee-df-bar .ieee-df-search-clear:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* Quick countdown chips */
+.ieee-df-presets {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+#ieee-df-bar .ieee-df-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 29px;
+  padding: 0 9px;
+  margin: 0;
+  border: 1px solid #d1d9e2;
+  border-radius: 5px;
+  background: #f8fafc;
+  color: #334155;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+#ieee-df-bar .ieee-df-chip-btn:hover {
+  background: #eff6ff;
+  border-color: #00629b;
+  color: #00629b;
+}
+
+#ieee-df-bar .ieee-df-chip-btn.ieee-df-active {
+  background: #00629b;
+  border-color: #00629b;
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 98, 155, 0.28);
+}
+
+/* Primary action buttons on right */
+.ieee-df-main-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+#ieee-df-bar .ieee-df-btn,
+#ieee-df-all-wrap .ieee-df-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 31px;
+  padding: 0 11px;
+  margin: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+#ieee-df-bar .ieee-df-btn-sm {
+  height: 23px;
+  padding: 0 8px;
+  font-size: 11px;
+  border-radius: 4px;
+}
+
+#ieee-df-bar .ieee-df-btn:hover,
+#ieee-df-all-wrap .ieee-df-page-btn:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: #00629b;
+  color: #00629b;
+}
+
+#ieee-df-bar .ieee-df-btn > span:not(.ieee-df-count-badge),
+#ieee-df-bar .ieee-df-chip-btn > span,
+#ieee-df-bar .ieee-df-active-chip > span,
+.ieee-df-sub-card > span,
+.ieee-df-type-card > span {
+  color: inherit;
+}
+
+#ieee-df-bar .ieee-df-btn.ieee-df-open:hover {
+  background: #004e7c;
+  border-color: #004e7c;
+  color: #ffffff;
+}
+
+#ieee-df-bar .ieee-df-btn.ieee-df-open,
+#ieee-df-all-wrap .ieee-df-page-btn.ieee-df-active {
+  background: #00629b;
+  border-color: #00629b;
+  color: #ffffff;
+}
+
+#ieee-df-bar .ieee-df-btn-primary {
+  background: #00629b;
+  border-color: #005487;
+  color: #ffffff;
+}
+
+#ieee-df-bar .ieee-df-btn-primary:hover {
+  background: #004e7c;
+  border-color: #004e7c;
+  color: #ffffff;
+}
+
+#ieee-df-bar .ieee-df-btn-primary > span,
+#ieee-df-bar .ieee-df-btn-primary:hover > span {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+}
+
+#ieee-df-bar .ieee-df-btn-ghost {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #334155;
+  font-weight: 500;
+}
+
+#ieee-df-bar .ieee-df-btn-warn {
+  background: #fff7ed;
+  border-color: #fdba74;
+  color: #9a3412;
+}
+
+#ieee-df-bar .ieee-df-btn-warn:hover {
+  background: #ffedd5;
+  border-color: #ea580c;
+  color: #7c2d12;
+}
+
+.ieee-df-btn-icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.ieee-df-chevron {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.16s ease;
+}
+
+.ieee-df-btn.ieee-df-open .ieee-df-chevron {
+  transform: rotate(180deg);
+}
+
+.ieee-df-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #00629b;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ieee-df-btn.ieee-df-open .ieee-df-count-badge {
+  background: #ffffff;
+  color: #00629b;
+}
+
+#ieee-df-bar .ieee-df-btn:focus-visible,
+#ieee-df-bar .ieee-df-chip-btn:focus-visible,
+#ieee-df-bar .ieee-df-input:focus-visible,
+#ieee-df-bar .ieee-df-select:focus-visible,
+#ieee-df-all-wrap .ieee-df-page-btn:focus-visible {
+  outline: 2px solid #00629b;
+  outline-offset: 1px;
+}
+
+/* Collapsible advanced filter drawer */
+#ieee-df-drawer {
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+  padding: 13px 14px 11px 14px;
+}
+
+.ieee-df-drawer-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 16px;
+}
+
+.ieee-df-drawer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#ieee-df-bar .ieee-df-col-title,
+.ieee-df-col-title {
+  font-family: "Formata-Regular", "Formata-Light", "Open Sans", Arial, sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 1px;
+}
+
+.ieee-df-date-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ieee-df-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.ieee-df-inline-pair {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 8px;
+}
+
+#ieee-df-bar .ieee-df-input,
+#ieee-df-bar .ieee-df-select {
+  width: 100%;
+  height: 30px;
+  padding: 2px 7px;
+  margin: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.ieee-df-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 1px 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ieee-df-check input[type="checkbox"] {
+  margin: 0;
+  width: 14px;
+  height: 14px;
+  accent-color: #00629b;
+  cursor: pointer;
+}
+
+.ieee-df-drawer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.ieee-df-drawer-hint {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.ieee-df-drawer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Active filter chips strip */
+#ieee-df-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: #f1f5f9;
+  border-top: 1px solid #e2e8f0;
+}
+
+.ieee-df-active-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 6px 3px 9px;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  border-radius: 4px;
+  color: #0369a1;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+#ieee-df-bar .ieee-df-active-chip button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: #0369a1;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#ieee-df-bar .ieee-df-active-chip button:hover {
+  background: #bae6fd;
+  color: #0c4a6e;
+}
+
+#ieee-df-bar .ieee-df-clear-all {
+  margin-left: auto;
+  padding: 2px 6px;
+  border: none;
+  background: transparent;
+  color: #00629b;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+#ieee-df-bar .ieee-df-clear-all:hover {
+  color: #00426b;
+}
+
+/* Status & progress footer */
+.ieee-df-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 6px 12px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  border-radius: 0 0 5px 5px;
+}
+
+.ieee-df-status-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.ieee-df-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64748b;
+  flex-shrink: 0;
+}
+
+.ieee-df-status-dot.ieee-df-dot-scanning {
+  background: #0284c7;
+  animation: ieee-df-pulse 1.1s ease-in-out infinite;
+}
+
+.ieee-df-status-dot.ieee-df-dot-complete {
+  background: #16a34a;
+}
+
+.ieee-df-status {
+  font-size: 11.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.ieee-df-progress-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.ieee-df-progress-track {
+  width: 150px;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ieee-df-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #00629b;
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.ieee-df-hidden-ctrl {
+  display: none !important;
+}
+
+.ieee-df-native-hidden {
+  display: none !important;
+}
+
+.conference-item.ieee-df-hidden {
+  display: none !important;
+}
+
+#ieee-df-empty {
+  margin: 12px 0;
+  padding: 18px 20px;
+  background: #f8fafc;
+  border: 1px dashed #94a3b8;
+  border-radius: 6px;
+  color: #334155;
+  font-family: "Formata-Light", "Open Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Full-list filtered results container (matches IEEE card rhythm) */
+#ieee-df-all-wrap {
+  font-family: inherit;
+  margin-bottom: 110px;
+}
+
+.ieee-df-all-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background: #f1f5f9;
+  border: 1px solid #d1d9e2;
+  border-left: 3px solid #00629b;
+  border-radius: 4px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #334155;
+  font-weight: 500;
+}
+
+.ieee-df-all-header strong {
+  color: #0f172a;
+}
+
+.ieee-df-all-list {
+  display: flex;
+  flex-direction: column;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.ieee-df-result-card {
+  position: relative;
+  padding: 20px 5px;
+  background: transparent;
+  border: none;
+  font-family: "Formata-Light", "Open Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: rgb(0, 0, 0);
+}
+
+.ieee-df-result-card.ieee-df-even {
+  background: rgb(235, 235, 235);
+}
+
+.ieee-df-item-icons {
+  position: absolute;
+  top: 20px;
+  right: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ieee-df-icon-action,
+.ieee-df-icon-action:visited {
+  color: rgb(0, 159, 218);
+  text-decoration: none;
+  cursor: pointer;
+  line-height: 18px;
+}
+
+.ieee-df-icon-action:hover {
+  color: rgb(0, 98, 155);
+}
+
+.ieee-df-icon-action .fa {
+  font-size: 18px;
+  line-height: 18px;
+  color: inherit;
+}
+
+.ieee-df-item-title {
+  margin: 0 55px 0 0;
+}
+
+.ieee-df-card-title {
+  margin: 0 0 5px 0;
+  font-family: "Formata-Regular", "Formata-Light", "Open Sans", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 17.6px;
+}
+
+#ieee-df-all-wrap .ieee-df-card-title a {
+  font-family: "Formata-Regular", "Formata-Light", "Open Sans", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 17.6px;
+  color: rgb(0, 159, 218);
+  text-decoration: none;
+}
+
+#ieee-df-all-wrap .ieee-df-card-title a:hover {
+  color: rgb(0, 98, 155);
+  text-decoration: underline;
+}
+
+#ieee-df-all-wrap .ieee-df-card-title .ieee-df-highlight {
+  color: rgb(255, 153, 0);
+  font-family: "Formata-Regular", "Formata-Light", "Open Sans", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 17.6px;
+}
+
+.ieee-df-card-meta {
+  font-family: "Formata-Light", "Open Sans", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: rgb(129, 129, 129);
+  margin: 0;
+  line-height: 20px;
+}
+
+#ieee-df-all-wrap .ieee-df-meta-sep {
+  font-size: 13px;
+  line-height: 18.5714px;
+  color: rgb(129, 129, 129);
+}
+
+/* Native IEEE detail row styling (Sponsors, Field of Interest, Conference Website) */
+.ieee-df-card-detail {
+  font-family: "Formata-Light", "Open Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: rgb(0, 0, 0);
+  margin: 10px 0 0 0;
+  line-height: 20px;
+}
+
+.ieee-df-card-detail i b {
+  font-family: "Formata-Regular", "Formata-Light", "Open Sans", Arial, sans-serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.ieee-df-card-about .ieee-df-about-items {
+  color: rgb(0, 159, 218);
+}
+
+/* Conference Website anchor link — matches Sponsors font style at smaller size */
+.ieee-df-conf-site {
+  margin-top: 3px;
+  margin-bottom: 2px;
+  line-height: 17px;
+}
+
+.ieee-df-conf-site-link,
+.ieee-df-conf-site-link:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: "Formata-Regular", "Formata-Light", "Open Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 400;
+  color: rgb(0, 118, 182);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ieee-df-conf-site-link b,
+.ieee-df-conf-site-link i {
+  font-family: inherit;
+  font-size: inherit;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.ieee-df-conf-site-link:hover {
+  color: rgb(0, 78, 124);
+  text-decoration: underline;
+}
+
+.ieee-df-redirect-arrow {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  transform: translateY(-0.5px);
+}
+
+.ieee-df-all-empty {
+  padding: 24px 18px;
+  background: #f8fafc;
+  border: 1px dashed #94a3b8;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 13px;
+  color: #475569;
+}
+
+/* Shimmer skeleton while first matches arrive */
+.ieee-df-skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ieee-df-skeleton-card {
+  height: 92px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: ieee-df-shimmer 1.15s ease-in-out infinite;
+}
+
+@keyframes ieee-df-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.ieee-df-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 16px 0 8px 0;
+}
+
+#ieee-df-all-wrap .ieee-df-page-btn {
+  height: 29px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+#ieee-df-all-wrap .ieee-df-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ieee-df-page-info {
+  margin-left: 8px;
+  font-size: 12px;
+  color: #475569;
+  font-weight: 500;
+}
+
+/* Submission cards: card1 {Submission: [date] [days left]} + card2 {[Paper]/[Abstract]} */
+.ieee-df-badge-wrap,
+.ieee-df-badge-wrap *,
+.ieee-df-badge-wrap *::before,
+.ieee-df-badge-wrap *::after {
+  box-sizing: border-box;
+}
+
+.ieee-df-badge-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 5px 0 5px 0;
+  font-family: "Formata-Light", "Open Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1;
+}
+
+#searchresult .conference-item .ieee-df-sub-card,
+#ieee-df-all-wrap .ieee-df-sub-card,
+.ieee-df-badge-wrap .ieee-df-sub-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-family: "Formata-Light", "Open Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ieee-df-sub-card {
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+#searchresult .conference-item .ieee-df-sub-card > span,
+#ieee-df-all-wrap .ieee-df-sub-card > span,
+.ieee-df-badge-wrap .ieee-df-sub-card > span {
+  font-size: 11px;
+  line-height: 1;
+}
+
+.ieee-df-sub-label {
+  font-family: "Formata-Regular", "Formata-Light", "Open Sans", Arial, sans-serif;
+  font-weight: 500;
+}
+
+.ieee-df-sub-date {
+  font-family: "Formata-Regular", "Formata-Light", "Open Sans", Arial, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.ieee-df-sub-sep {
+  opacity: 0.55;
+}
+
+.ieee-df-sub-days {
+  font-weight: 400;
+}
+
+.ieee-df-tone-open {
+  background: #e8f7ee;
+  border-color: #9fd8b5;
+  color: #146c3b;
+}
+
+.ieee-df-tone-soon {
+  background: #fef5e0;
+  border-color: #f2ce7e;
+  color: #8a5200;
+}
+
+.ieee-df-tone-passed {
+  background: #fdecec;
+  border-color: #f1b4b4;
+  color: #9c2222;
+}
+
+.ieee-df-tone-stale {
+  background: #fff1e6;
+  border-color: #f3bc8f;
+  border-style: dashed;
+  color: #9a4110;
+}
+
+.ieee-df-tone-unlisted {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+.ieee-df-tone-error {
+  background: #fff1e6;
+  border-color: #f3bc8f;
+  color: #9a4110;
+}
+
+.ieee-df-tone-checking {
+  background: #eaf4fc;
+  border-color: #a9d2ee;
+  color: #00578a;
+}
+
+/* Card 2: [Paper] / [Abstract] / [Final Paper] */
+#searchresult .conference-item .ieee-df-type-card,
+#ieee-df-all-wrap .ieee-df-type-card,
+.ieee-df-badge-wrap .ieee-df-type-card {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 4px;
+  font-family: "Formata-Regular", "Formata-Light", "Open Sans", Arial, sans-serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ieee-df-type-card {
+  border: 1px solid #a9d2ee;
+  background: #eaf4fc;
+  color: #005288;
+}
+
+.ieee-df-type-card.ieee-df-type-abstract {
+  background: #eef0fd;
+  border-color: #bfc6f0;
+  color: #394299;
+}
+
+.ieee-df-type-card.ieee-df-type-final {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+@keyframes ieee-df-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+.ieee-df-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  margin: 0;
+  border: 1px solid #e08d4f;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #9a4110;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ieee-df-retry-btn:hover {
+  background: #ffedd5;
+}
+
+@media (max-width: 960px) {
+  .ieee-df-main-row {
+    flex-wrap: wrap;
+  }
+  .ieee-df-drawer-grid {
+    grid-template-columns: 1fr;
+  }
+  .ieee-df-progress-controls {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ieee-df-chevron,
+  .ieee-df-progress-fill,
+  .ieee-df-status-dot.ieee-df-dot-scanning,
+  .ieee-df-skeleton-card {
+    transition: none;
+    animation: none;
+  }
+}

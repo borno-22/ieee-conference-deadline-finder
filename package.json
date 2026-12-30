@@ -1,0 +1,32 @@
+{
+  "name": "ieee-conference-deadline-finder",
+  "version": "2.1.0",
+  "description": "Paper submission deadline filtering, sorting, badging, and CSV export for IEEE Conference Search.",
+  "scripts": {
+    "build": "node scripts/build-release.mjs",
+    "verify": "node tests/verify-extension.mjs"
+  },
+  "keywords": [
+    "ieee",
+    "conference",
+    "deadline",
+    "chrome-extension",
+    "manifest-v3",
+    "edge-extension",
+    "brave-extension"
+  ],
+  "author": "borno-22",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/borno-22/ieee-conference-deadline-finder.git"
+  },
+  "homepage": "https://github.com/borno-22/ieee-conference-deadline-finder#readme",
+  "bugs": {
+    "url": "https://github.com/borno-22/ieee-conference-deadline-finder/issues"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}
